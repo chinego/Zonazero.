@@ -1636,7 +1636,6 @@ o.innerHTML='<style>#skp .sc{flex:none;width:66px;text-align:center}#skp .sc i{d
 
 window.pfEmbCard=D=>{const g=!D.V&&sv.skP;return '<div class="pzc" onclick="skOpen()" style="display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:3px 4px;border-color:#d9607a88">'+flower(g,26)+'<div style="font-size:9px;font-weight:800;color:'+(g?'#facc15':'#cfd8e6')+'">Lv.'+(D.V?'—':skLv())+'</div></div>'};
 const _pr=window.pfRender;window.pfRender=function(){_pr();try{if(sv.adm){const e=document.getElementById('pft');e.innerHTML=e.innerHTML.replace('💎 '+sv.coins,'💎 ∞')}}catch(e){}};
-window.admOpen=()=>toast('O painel ADM só liga quando existir o servidor próprio');
 window.shopOpen=window.openCube=window.openEv=()=>toast('Desativado por enquanto');
 setInterval(()=>{try{if(sv.adm){sv.coins=999999999;sv.uid=1}
 const VI=SK.shirt[1].findIndex(o=>o[0]=='Camisa Veterano');const AL=k=>(k=='shirt'&&sv.vetGot&&VI>0?[VI]:[]).concat(srAllow(k,SK[k][1]));if(sv.eq)['shoe','pants','shirt','mask','hat','set'].forEach(k=>{if(!AL(k).includes(sv.eq[k]))sv.eq[k]=0});if(sv.own)for(const k in SK)sv.own[k]=[0].concat(AL(k));if(!((sv.srWon||[]).includes('gel:Parede de Gelo Dino')&&sv.gelSk==6))sv.gelSk=0;sv.fsk=0;sv.fown=[0];
