@@ -1,0 +1,37 @@
+name: Gerar APK
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar projeto Android
+        run: |
+          mkdir -p src/main/java/com/zonazero/game src/main/assets/www src/main/res/drawable src/main/res/mipmap-anydpi-v26
+          cp index.html src/main/assets/www/index.html
+          cp MainActivity.java src/main/java/com/zonazero/game/
+          cp AndroidManifest.xml src/main/
+          cp ic_bg.xml ic_fg.xml src/main/res/drawable/
+          cp ic_launcher.xml src/main/res/mipmap-anydpi-v26/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Compilar APK
+        run: gradle assembleRelease --no-daemon
+      - name: Preparar arquivo
+        run: find build/outputs/apk/release -name "*.apk" -exec cp {} ZonaZero.apk \;
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Zona Zero v${{ github.run_number }}
+          files: ZonaZero.apk
+          make_latest: true
